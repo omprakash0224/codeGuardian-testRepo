@@ -1,5 +1,7 @@
 import os
 import sys
+import hashlib
+import pickle
 
 def login(username, password):
     # SECURITY FLAW: Hardcoded credentials
@@ -27,6 +29,29 @@ def do_stuff():
     # SECURITY FLAW: Insecure use of exec
     user_input = input("Enter command: ")
     exec(user_input)
+
+def hash_password(password):
+    # SECURITY FLAW: Using weak hashing algorithm (MD5) without salt
+    md5_hash = hashlib.md5(password.encode()).hexdigest()
+    return md5_hash
+
+def process_data(data, options=[]):
+    # LINT FLAW: Mutable default argument
+    options.append(data)
+    
+    try:
+        # SECURITY FLAW: Insecure deserialization
+        obj = pickle.loads(data)
+        return obj
+    except:
+        # LINT FLAW: Bare except clause
+        pass
+
+def read_file(filename):
+    # SECURITY FLAW: Path traversal vulnerability
+    filepath = os.path.join("/var/www/uploads", filename)
+    with open(filepath, 'r') as f:
+        return f.read()
 
 if __name__ == "__main__":
     login("test", "test")
