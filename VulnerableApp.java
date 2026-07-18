@@ -31,7 +31,7 @@ public class VulnerableApp {
             }
         } catch (Exception e) {
             // LINT FLAW: Catching generic Exception instead of specific SQLException
-            // LINT FLAW: Poor error handling (just printing stack trace instead of logging or re-throwing)
+            // LINT FLAW: Poorerror handling (just printing stack trace instead of logging or re-throwing)
             e.printStackTrace();
         }
     }
