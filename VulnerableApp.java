@@ -8,6 +8,7 @@ import org.w3c.dom.Document;
 import java.io.File;
 import javax.crypto.spec.SecretKeySpec;
 import javax.crypto.Cipher;
+import java.util.Random;
 
 public class VulnerableApp {
 
@@ -73,5 +74,30 @@ public class VulnerableApp {
         if (input == expected) {
             System.out.println("Strings match!");
         }
+    }
+
+    public void executeCommand(String command) {
+        try {
+            // SECURITY FLAW: OS Command Injection
+            // Directly passing user input to Runtime.exec()
+            Runtime.getRuntime().exec(command);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public String generateSessionId() {
+        // SECURITY FLAW: Insecure Randomness
+        // Using java.util.Random is not cryptographically secure and predictable
+        Random random = new Random();
+        int randomInt = random.nextInt();
+        return Integer.toString(randomInt);
+    }
+
+    public void deleteFile(String filename) {
+        // SECURITY FLAW: Path Traversal
+        // Does not validate the filename, allowing deletion of arbitrary files like "../../../etc/passwd"
+        File file = new File("/var/www/uploads/" + filename);
+        file.delete();
     }
 }
